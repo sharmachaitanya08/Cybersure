@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Helpline Directory — CyberSure AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete directory of India's official emergency, cyber crime, and citizen safety helpline numbers.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#050b14;
+  --panel:#0a1730;
+  --panel-2:#0d1f3d;
+  --border:#1c2f52;
+  --border-bright:#2a4a7f;
+  --cyan:#37e6ff;
+  --cyan-dim:#1a8fa3;
+  --saffron:#ff9933;
+  --green:#16a34a;
+  --green-bright:#22c55e;
+  --red:#e0334d;
+  --red-dim:#7a1f2c;
+  --text:#e9f1ff;
+  --text-dim:#9bb0d6;
+  --text-faint:#5a72a0;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--ink);
+}
+
+.tricolor-strip{
+  height:3px;width:100%;
+  background:linear-gradient(90deg,#ff9933 0%,#ff9933 33.3%,#ffffff 33.3%,#ffffff 66.6%,#138808 66.6%,#138808 100%);
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#040912;
+  position:sticky;
+  top:0;
+  z-index:50;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.header-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;text-decoration:none}
+.header-title img{height:34px;width:auto}
+.header-title .sub{
+  display:block;font-family:var(--mono);font-size:10px;font-weight:500;
+  letter-spacing:.12em;color:var(--cyan-dim);text-transform:uppercase;margin-top:2px;
+}
+.header-title .name{color:var(--text)}
+
+nav{display:flex;gap:22px;font-size:14px;font-weight:600;align-items:center}
+nav a{color:var(--text-dim);text-decoration:none}
+nav a:hover{color:var(--cyan)}
+nav a.active{color:var(--cyan)}
+
+.nav-call{
+  background:var(--red);color:#fff;padding:8px 16px;border-radius:6px;font-weight:700;
+}
+.nav-call:hover{color:#fff !important;background:#c4233a}
+
+@media(max-width:760px){ nav .file-link{display:none} }
+
+/* ===== PAGE HEAD ===== */
+.page-head{
+  padding:54px 5% 30px;
+  text-align:center;
+  max-width:780px;
+  margin:0 auto;
+}
+.page-head .tag{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--cyan-dim);
+  text-transform:uppercase;display:block;margin-bottom:12px;
+}
+.page-head h1{font-size:clamp(28px,4vw,42px);font-weight:800;margin:0 0 14px;color:#fff;letter-spacing:-.5px}
+.page-head p{color:var(--text-dim);font-size:15.5px;line-height:1.6;margin:0 0 22px}
+
+/* ===== SEARCH / FILTER ===== */
+.filter-bar{
+  max-width:900px;margin:0 auto 10px;padding:0 5%;
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+}
+.filter-chip{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;
+  padding:8px 16px;border-radius:999px;border:1px solid var(--border-bright);
+  background:var(--panel);color:var(--text-dim);cursor:pointer;
+  transition:.15s;user-select:none;
+}
+.filter-chip:hover{border-color:var(--cyan-dim);color:var(--text)}
+.filter-chip.active{background:var(--cyan);color:#04111c;border-color:var(--cyan);font-weight:700}
+
+/* ===== CRITICAL BANNER ===== */
+.critical-banner{
+  max-width:1100px;margin:36px auto 0;padding:0 5%;
+}
+.critical-inner{
+  background:linear-gradient(135deg, rgba(224,51,77,0.12), rgba(224,51,77,0.04));
+  border:1px solid var(--red-dim);
+  border-radius:14px;
+  padding:26px 28px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.critical-inner .icon{font-size:34px}
+.critical-inner .txt{flex:1;min-width:220px}
+.critical-inner .txt .k{font-size:12px;letter-spacing:.1em;color:#ff8aa0;font-family:var(--mono);text-transform:uppercase;margin-bottom:4px}
+.critical-inner .txt .v{font-size:17px;font-weight:700;color:#fff}
+.critical-call{
+  font-family:var(--mono);font-size:30px;font-weight:700;color:#fff;
+  background:var(--red);padding:12px 26px;border-radius:10px;text-decoration:none;
+  white-space:nowrap;
+}
+.critical-call:hover{background:#c4233a}
+
+/* ===== SECTIONS ===== */
+.directory{max-width:1100px;margin:0 auto;padding:50px 5% 90px}
+
+.category{margin-bottom:56px;scroll-margin-top:90px}
+.category-head{
+  display:flex;align-items:baseline;gap:14px;margin-bottom:20px;
+  border-bottom:1px solid var(--border);padding-bottom:14px;
+}
+.category-head .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.category-head h2{font-size:20px;font-weight:800;color:#fff;margin:0}
+.category-head .count{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-left:auto}
+
+.line-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.line-grid{grid-template-columns:1fr}}
+
+.line-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  transition:.18s;
+}
+.line-card:hover{border-color:var(--border-bright);background:var(--panel-2)}
+
+.line-card .info{flex:1;min-width:0}
+.line-card .name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.line-card .desc{font-size:12.3px;color:var(--text-faint);line-height:1.45}
+
+.line-card .call-btn{
+  font-family:var(--mono);
+  font-size:16px;
+  font-weight:700;
+  color:#04111c;
+  background:var(--cyan);
+  padding:9px 16px;
+  border-radius:7px;
+  text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:.15s;
+}
+.line-card .call-btn:hover{background:#5eecff}
+.line-card.priority .call-btn{background:var(--red);color:#fff}
+.line-card.priority .call-btn:hover{background:#c4233a}
+.line-card.safe .call-btn{background:var(--green-bright);color:#04190d}
+.line-card.safe .call-btn:hover{background:#3ddc78}
+
+/* ===== AWARENESS RULES SECTION ===== */
+.awareness{
+  background:linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:34px;
+  margin-top:10px;
+}
+.awareness h2{font-size:19px;color:#fff;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.awareness-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.awareness-grid{grid-template-columns:1fr}}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule .mark{
+  font-family:var(--mono);font-weight:700;font-size:12px;
+  background:rgba(55,230,255,0.12);color:var(--cyan);
+  width:22px;height:22px;border-radius:5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.rule p{margin:0;font-size:13.6px;color:var(--text-dim);line-height:1.55}
+
+/* ===== FOOTER ===== */
+footer{background:#040912;border-top:1px solid var(--border);padding:40px 5% 28px;text-align:center}
+footer .foot-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px;font-size:13px}
+footer .foot-links a{color:var(--text-dim);text-decoration:none}
+footer .foot-links a:hover{color:var(--cyan)}
+footer .legal{font-size:11.5px;color:var(--text-faint);line-height:1.7;max-width:640px;margin:0 auto}
+footer .legal b{color:var(--text-dim)}
+</style>
+</head>
+
+<body>
+
+<div class="tricolor-strip"></div>
+
+<header>
+  <a class="header-title" href="index.html">
+    <img src="cybersure-logo.svg" alt="CyberSure AI Logo">
+    <div>
+      <span class="name">CyberSure AI</span>
+      <span class="sub">National Cyber Assistance Grid</span>
+    </div>
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="report.html" class="file-link">File a Report</a>
+    <a href="helplines.html" class="active">Helplines</a>
+    <a href="tel:1930" class="nav-call">☎ 1930</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <span class="tag">Verified · Official · Toll-Free</span>
+  <h1>National Helpline Directory</h1>
+  <p>
+    Every number on this page is an official Government of India or state government helpline.
+    Save this page or bookmark it — in a cyber fraud situation, the first few minutes decide
+    whether your money can still be recovered.
+  </p>
+</div>
+
+<div class="filter-bar">
+  <a href="#cyber" class="filter-chip">🛡 Cyber &amp; Financial Fraud</a>
+  <a href="#emergency" class="filter-chip">🚨 Police &amp; Emergency</a>
+  <a href="#women-child" class="filter-chip">👩‍👧 Women &amp; Child Safety</a>
+  <a href="#health" class="filter-chip">🏥 Health &amp; Disaster</a>
+  <a href="#rajasthan" class="filter-chip">📍 Rajasthan State</a>
+  <a href="#other" class="filter-chip">📋 Other Citizen Services</a>
+</div>
+
+<div class="critical-banner">
+  <div class="critical-inner">
+    <div class="icon">⚠️</div>
+    <div class="txt">
+      <div class="k">Lost money to online fraud right now?</div>
+      <div class="v">Call the Cyber Crime Helpline immediately — every minute helps freeze the funds.</div>
+    </div>
+    <a class="critical-call" href="tel:1930">📞 1930</a>
+  </div>
+</div>
+
+<div class="directory">
+
+  <!-- ============ CYBER & FINANCIAL FRAUD ============ -->
+  <div class="category" id="cyber">
+    <div class="category-head">
+      <span class="dot" style="background:var(--cyan)"></span>
+      <h2>Cyber Crime &amp; Financial Fraud</h2>
+      <span class="count">National</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">National Cyber Crime Helpline</div>
+          <div class="desc">24×7 toll-free. Report online fraud, hacking, OTP/UPI scams, harassment.</div>
+        </div>
+        <a class="call-btn" href="tel:1930">1930</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">National Cybercrime Reporting Portal</div>
+          <div class="desc">File a detailed complaint online at cybercrime.gov.in</div>
+        </div>
+        <a class="call-btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="font-size:13px">VISIT →</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">RBI Banking Ombudsman / Bank Fraud</div>
+          <div class="desc">Contact your bank's 24×7 fraud helpline immediately to block the account.</div>
+        </div>
+        <a class="call-btn" href="tel:14440" style="font-size:14px">14440</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Sanchar Saathi — Report Fraud Calls/SMS</div>
+          <div class="desc">Block suspicious mobile connections and report spoofed/fraud calls.</div>
+        </div>
+        <a class="call-btn" href="tel:1909" style="font-size:14px">1909</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">CEIR — Lost / Stolen Mobile Blocking</div>
+          <div class="desc">Block and track a lost or stolen phone via ceir.gov.in</div>
+        </div>
+        <a class="call-btn" href="https://www.ceir.gov.in" target="_blank" rel="noopener" style="font-size:13px">VISIT →</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">I4C — Indian Cyber Crime Coordination Centre</div>
+          <div class="desc">Nodal agency overseeing national cyber crime response.</div>
+        </div>
+        <a class="call-btn" href="tel:1930" style="font-size:14px">1930</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ POLICE & EMERGENCY ============ -->
+  <div class="category" id="emergency">
+    <div class="category-head">
+      <span class="dot" style="background:var(--red)"></span>
+      <h2>Police &amp; Emergency Response</h2>
+      <span class="count">National</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">Emergency Response Support System</div>
+          <div class="desc">Single pan-India emergency number — police, fire, medical.</div>
+        </div>
+        <a class="call-btn" href="tel:112">112</a>
+      </div>
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">Police Helpline</div>
+          <div class="desc">Direct police control room contact.</div>
+        </div>
+        <a class="call-btn" href="tel:100">100</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Fire Emergency</div>
+          <div class="desc">Fire and rescue services.</div>
+        </div>
+        <a class="call-btn" href="tel:101">101</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Ambulance</div>
+          <div class="desc">Medical emergency transport.</div>
+        </div>
+        <a class="call-btn" href="tel:108">108</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Disaster Management (NDMA)</div>
+          <div class="desc">National disaster response and helpline.</div>
+        </div>
+        <a class="call-btn" href="tel:1078" style="font-size:14px">1078</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Railway Security / Medical Helpline</div>
+          <div class="desc">Emergencies on board trains or at railway stations.</div>
+        </div>
+        <a class="call-btn" href="tel:139">139</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WOMEN & CHILD SAFETY ============ -->
+  <div class="category" id="women-child">
+    <div class="category-head">
+      <span class="dot" style="background:var(--saffron)"></span>
+      <h2>Women &amp; Child Safety</h2>
+      <span class="count">National</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">Women Helpline (Domestic Abuse / Distress)</div>
+          <div class="desc">24×7 toll-free, linked with ERSS-112.</div>
+        </div>
+        <a class="call-btn" href="tel:1091" style="font-size:14px">1091</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">NCW Women Helpline</div>
+          <div class="desc">National Commission for Women — complaints &amp; counselling.</div>
+        </div>
+        <a class="call-btn" href="tel:14490" style="font-size:14px">14490</a>
+      </div>
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">Child Helpline (CHILDLINE)</div>
+          <div class="desc">24×7 for any child in distress, abuse, or in need of care.</div>
+        </div>
+        <a class="call-btn" href="tel:1098" style="font-size:14px">1098</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Anti-Obscene Calls Cell</div>
+          <div class="desc">Report obscene or harassing phone calls.</div>
+        </div>
+        <a class="call-btn" href="tel:1091" style="font-size:14px">1091</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Domestic Violence — One Stop Centre</div>
+          <div class="desc">Integrated support for women affected by violence.</div>
+        </div>
+        <a class="call-btn" href="tel:181">181</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Human Trafficking Helpline</div>
+          <div class="desc">Report suspected trafficking cases.</div>
+        </div>
+        <a class="call-btn" href="tel:1098" style="font-size:13px">1098</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HEALTH & DISASTER ============ -->
+  <div class="category" id="health">
+    <div class="category-head">
+      <span class="dot" style="background:var(--green-bright)"></span>
+      <h2>Health, Senior Citizens &amp; Disaster</h2>
+      <span class="count">National</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card safe">
+        <div class="info">
+          <div class="name">Senior Citizens Helpline</div>
+          <div class="desc">All-India Elder Line — abuse, neglect, emergency support.</div>
+        </div>
+        <a class="call-btn" href="tel:14567" style="font-size:14px">14567</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Persons with Disabilities Helpline</div>
+          <div class="desc">Support, grievance redressal, accessibility issues.</div>
+        </div>
+        <a class="call-btn" href="tel:14456" style="font-size:14px">14456</a>
+      </div>
+      <div class="line-card safe">
+        <div class="info">
+          <div class="name">Mental Health / Suicide Prevention (KIRAN)</div>
+          <div class="desc">24×7 toll-free mental health rehabilitation helpline.</div>
+        </div>
+        <a class="call-btn" href="tel:18005990019" style="font-size:11px">1800-599-0019</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Blood Availability (eRaktKosh)</div>
+          <div class="desc">Locate blood banks and availability nationwide.</div>
+        </div>
+        <a class="call-btn" href="tel:104">104</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">National Human Rights Commission</div>
+          <div class="desc">Report human rights violations.</div>
+        </div>
+        <a class="call-btn" href="tel:14433" style="font-size:14px">14433</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Tourist Helpline</div>
+          <div class="desc">Assistance for tourists facing emergencies in India.</div>
+        </div>
+        <a class="call-btn" href="tel:1800111363" style="font-size:11px">1800-11-1363</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RAJASTHAN STATE-SPECIFIC ============ -->
+  <div class="category" id="rajasthan">
+    <div class="category-head">
+      <span class="dot" style="background:#ff9933"></span>
+      <h2>Rajasthan Police — State Cyber Cell</h2>
+      <span class="count">State</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card priority">
+        <div class="info">
+          <div class="name">Rajasthan Cyber Crime Helpline</div>
+          <div class="desc">National cyber helpline, routed via Rajasthan Police Cyber Cell.</div>
+        </div>
+        <a class="call-btn" href="tel:1930">1930</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Rajasthan Police WhatsApp Helpline 1</div>
+          <div class="desc">Cyber fraud assistance — message for quick guidance.</div>
+        </div>
+        <a class="call-btn" href="https://wa.me/919256001930" target="_blank" rel="noopener" style="font-size:11px">+91 92560 01930</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Rajasthan Police WhatsApp Helpline 2</div>
+          <div class="desc">Alternate WhatsApp line for cyber help desks statewide.</div>
+        </div>
+        <a class="call-btn" href="https://wa.me/919257510100" target="_blank" rel="noopener" style="font-size:11px">+91 92575 10100</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Cyber Crime Police Station, Jaipur</div>
+          <div class="desc">Police Commissionerate, Lal Kothi, Tonk Road, Jaipur.</div>
+        </div>
+        <a class="call-btn" href="mailto:cybercell-rj@nic.in" style="font-size:11px">EMAIL →</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Rajasthan Police Control Room</div>
+          <div class="desc">General police assistance and emergency dispatch.</div>
+        </div>
+        <a class="call-btn" href="tel:01412741322" style="font-size:11px">0141-274-1322</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Cyber Help Desk — Every Police Station</div>
+          <div class="desc">Dedicated cyber desks now operating at all RJ police stations.</div>
+        </div>
+        <a class="call-btn" href="tel:1930" style="font-size:14px">1930</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OTHER CITIZEN SERVICES ============ -->
+  <div class="category" id="other">
+    <div class="category-head">
+      <span class="dot" style="background:var(--text-faint)"></span>
+      <h2>Other Citizen Services</h2>
+      <span class="count">National</span>
+    </div>
+    <div class="line-grid">
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Consumer Helpline</div>
+          <div class="desc">Consumer grievance redressal — National Consumer Helpline.</div>
+        </div>
+        <a class="call-btn" href="tel:1915">1915</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">UIDAI — Aadhaar Helpline</div>
+          <div class="desc">Aadhaar-related queries, fraud, and grievances.</div>
+        </div>
+        <a class="call-btn" href="tel:1947">1947</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Income Tax / PAN Grievance</div>
+          <div class="desc">Tax fraud, PAN misuse, and related complaints.</div>
+        </div>
+        <a class="call-btn" href="tel:18001801961" style="font-size:11px">1800-180-1961</a>
+      </div>
+      <div class="line-card">
+        <div class="info">
+          <div class="name">Anti-Ragging Helpline</div>
+          <div class="desc">24×7 toll-free for ragging incidents in educational institutions.</div>
+        </div>
+        <a class="call-btn" href="tel:1800180555" style="font-size:11px">1800-180-5522</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AWARENESS RULES ============ -->
+  <div class="awareness">
+    <h2>🛡 Five Rules That Stop Most Cyber Fraud</h2>
+    <div class="awareness-grid">
+      <div class="rule">
+        <span class="mark">01</span>
+        <p>Never share your OTP, CVV, UPI PIN, or net-banking password with anyone — banks and police never ask for these over phone or message.</p>
+      </div>
+      <div class="rule">
+        <span class="mark">02</span>
+        <p>If you've already lost money, call <b style="color:#fff">1930</b> within the first few hours — fund-freezing chances drop sharply after 24 hours.</p>
+      </div>
+      <div class="rule">
+        <span class="mark">03</span>
+        <p>Never install remote-access apps (AnyDesk, TeamViewer, QuickSupport) on a "support call" request — this is a common takeover technique.</p>
+      </div>
+      <div class="rule">
+        <span class="mark">04</span>
+        <p>Preserve all evidence — screenshots, transaction IDs, SMS, call recordings, and chat logs — before you report. Do not delete anything.</p>
+      </div>
+      <div class="rule">
+        <span class="mark">05</span>
+        <p>Verify any "too good to be true" investment, job, or loan offer independently before paying any advance fee or sharing documents.</p>
+      </div>
+      <div class="rule">
+        <span class="mark">06</span>
+        <p>Filing a false complaint is a punishable offence under law — report only genuine incidents with accurate information.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="report.html">File a Report</a>
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+  </div>
+  <div class="legal">
+    © 2026 CyberSure AI — AI-Based Citizen Cyber Crime Assistance System.<br>
+    Numbers verified against official government sources at time of publishing. Always confirm critical
+    numbers via <b>cybercrime.gov.in</b> or <b>india.gov.in</b> as routing can occasionally change.<br>
+    <b>This is not an official Government FIR registration portal.</b>
+  </div>
+</footer>
+
+</body>
+</html>

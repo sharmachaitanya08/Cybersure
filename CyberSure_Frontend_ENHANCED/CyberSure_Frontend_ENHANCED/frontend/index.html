@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CyberSure AI — National Cyber Crime Assistance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CyberSure AI — AI-assisted cyber crime reporting and the complete directory of India's official emergency and cyber safety helplines.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#050b14;
+  --panel:#0a1730;
+  --panel-2:#0d1f3d;
+  --border:#1c2f52;
+  --border-bright:#2a4a7f;
+  --cyan:#37e6ff;
+  --cyan-dim:#1a8fa3;
+  --saffron:#ff9933;
+  --green:#16a34a;
+  --green-bright:#22c55e;
+  --red:#e0334d;
+  --text:#e9f1ff;
+  --text-dim:#9bb0d6;
+  --text-faint:#5a72a0;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ===== TRICOLOR HAIRLINE ===== */
+.tricolor-strip{
+  height:3px;
+  width:100%;
+  background:linear-gradient(90deg,#ff9933 0%,#ff9933 33.3%,#ffffff 33.3%,#ffffff 66.6%,#138808 66.6%,#138808 100%);
+}
+
+/* ===== TOP STATUS BAR ===== */
+.status-bar{
+  background:#040912;
+  border-bottom:1px solid var(--border);
+  padding:7px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--text-faint);
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.status-bar .pulse-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green-bright);
+  display:inline-block;
+  margin-right:7px;
+  box-shadow:0 0 0 0 rgba(34,197,94,.6);
+  animation:pulse 2s infinite;
+  vertical-align:middle;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}
+  70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+
+.status-bar a{color:var(--cyan);text-decoration:none}
+.status-bar .helpline-call{color:#fff;font-weight:700;background:var(--red);padding:2px 8px;border-radius:4px;text-decoration:none}
+
+/* ===== HEADER ===== */
+header{
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  z-index:5;
+}
+
+.header-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.3px;
+  text-decoration:none;
+}
+.header-title .name{color:#fff}
+
+.header-title img{height:38px;width:auto}
+.header-title .sub{
+  display:block;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.12em;
+  color:var(--cyan-dim);
+  text-transform:uppercase;
+  margin-top:2px;
+}
+
+nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+nav a{color:var(--text-dim);text-decoration:none;transition:.2s}
+nav a:hover{color:var(--cyan)}
+
+@media(max-width:680px){
+  nav{gap:14px;font-size:13px}
+  nav a.file-link{display:none}
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  min-height:78vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:60px 20px 80px;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% 10%, rgba(55,230,255,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 85% 90%, rgba(255,153,51,0.06), transparent 60%),
+    url("cyber-bg.png");
+  background-size:cover;
+  background-position:center 30%;
+  background-repeat:no-repeat;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(5,11,20,0.78) 0%, rgba(5,11,20,0.88) 55%, rgba(5,11,20,0.97) 100%);
+}
+
+.hero-content{position:relative;z-index:2;max-width:780px}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.12em;
+  color:var(--saffron);
+  background:rgba(255,153,51,0.08);
+  border:1px solid rgba(255,153,51,0.35);
+  padding:6px 14px;
+  border-radius:999px;
+  margin-bottom:26px;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font-size:clamp(34px,5.4vw,58px);
+  font-weight:800;
+  letter-spacing:-1px;
+  line-height:1.08;
+  margin:0 0 18px;
+  color:#fff;
+}
+.hero h1 span{color:var(--cyan)}
+
+.hero p{
+  max-width:620px;
+  font-size:17px;
+  color:var(--text-dim);
+  line-height:1.65;
+  margin:0 auto 38px;
+}
+
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:15px 30px;
+  font-size:15px;
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.18s ease;
+  font-family:var(--sans);
+}
+
+.btn-primary{
+  background:var(--cyan);
+  color:#04111c;
+  box-shadow:0 0 0 1px rgba(55,230,255,.4), 0 14px 34px rgba(55,230,255,.18);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(55,230,255,.6), 0 18px 40px rgba(55,230,255,.26)}
+
+.btn-secondary{
+  background:rgba(255,255,255,0.03);
+  color:var(--text);
+  border:1px solid var(--border-bright);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.07);border-color:var(--cyan-dim)}
+
+/* ===== EMERGENCY TICKER ===== */
+.emergency-ticker{
+  background:var(--panel);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.emergency-ticker .track{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.03em;
+  animation:scroll-left 32s linear infinite;
+}
+.emergency-ticker .track span{color:var(--text-dim)}
+.emergency-ticker .track b{color:var(--cyan);font-weight:700}
+.emergency-ticker .sep{color:var(--border-bright);margin:0 22px}
+
+@keyframes scroll-left{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ===== SECTION SHELL ===== */
+section{padding:90px 5%}
+.section-head{max-width:680px;margin:0 auto 50px;text-align:center}
+.section-head .tag{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  color:var(--cyan-dim);
+  text-transform:uppercase;
+  margin-bottom:12px;
+  display:block;
+}
+.section-head h2{
+  font-size:clamp(26px,3.4vw,36px);
+  font-weight:800;
+  margin:0 0 14px;
+  color:#fff;
+  letter-spacing:-.5px;
+}
+.section-head p{color:var(--text-dim);font-size:15.5px;line-height:1.6;margin:0}
+
+/* ===== FEATURE GRID ===== */
+.grid-3{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+
+.panel{
+  background:linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:28px 24px;
+  position:relative;
+  transition:.25s ease;
+}
+.panel:hover{
+  border-color:var(--border-bright);
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.35);
+}
+.panel .num{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--cyan-dim);
+  letter-spacing:.1em;
+  margin-bottom:14px;
+}
+.panel h3{font-size:16.5px;margin:0 0 10px;color:#fff;font-weight:700}
+.panel p{font-size:13.8px;color:var(--text-dim);line-height:1.6;margin:0}
+
+/* ===== HELPLINE PREVIEW STRIP ===== */
+.helpline-preview{
+  max-width:1100px;
+  margin:0 auto;
+}
+.hp-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:10px;
+}
+@media(max-width:900px){.hp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.hp-grid{grid-template-columns:1fr}}
+
+.hp-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--cyan);
+  border-radius:8px;
+  padding:18px;
+  text-decoration:none;
+  display:block;
+  transition:.2s;
+}
+.hp-card.red{border-left-color:var(--red)}
+.hp-card.green{border-left-color:var(--green-bright)}
+.hp-card.saffron{border-left-color:var(--saffron)}
+.hp-card:hover{background:var(--panel-2);transform:translateY(-3px)}
+.hp-card .label{font-size:12.5px;color:var(--text-dim);margin-bottom:6px}
+.hp-card .num{font-family:var(--mono);font-size:24px;font-weight:700;color:#fff}
+
+.see-all-row{text-align:center;margin-top:34px}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#040912;
+  border-top:1px solid var(--border);
+  padding:40px 5% 28px;
+  text-align:center;
+}
+footer .foot-links{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  font-size:13px;
+}
+footer .foot-links a{color:var(--text-dim);text-decoration:none}
+footer .foot-links a:hover{color:var(--cyan)}
+footer .legal{
+  font-size:11.5px;
+  color:var(--text-faint);
+  line-height:1.7;
+  max-width:640px;
+  margin:0 auto;
+}
+footer .legal b{color:var(--text-dim)}
+</style>
+</head>
+
+<body>
+
+<div class="tricolor-strip"></div>
+
+<div class="status-bar">
+  <div><span class="pulse-dot"></span>SYSTEM ONLINE &nbsp;·&nbsp; ALIGNED WITH BNS 2023 &amp; IT ACT 2000</div>
+  <div>CYBER CRIME EMERGENCY &nbsp;<a class="helpline-call" href="tel:1930">CALL 1930</a></div>
+</div>
+
+<header>
+  <a class="header-title" href="index.html">
+    <img src="cybersure-logo.svg" alt="CyberSure AI Logo">
+    <div>
+      <span class="name">CyberSure AI</span>
+      <span class="sub">National Cyber Assistance Grid</span>
+    </div>
+  </a>
+  <nav>
+    <a href="report.html" class="file-link">File a Report</a>
+    <a href="helplines.html">Helpline Directory</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">● AI-ASSISTED CITIZEN PLATFORM</div>
+    <h1>Report cyber crime.<br>Get help in <span>minutes, not days.</span></h1>
+    <p>
+      CyberSure AI drafts a preliminary cyber crime report using Indian law (BNS 2023 &amp; IT Act 2000),
+      connects you to your nearest Cyber Crime Police Station, and puts every official emergency
+      helpline number in one place.
+    </p>
+    <div class="cta-row">
+      <a href="report.html" class="btn btn-primary">⚡ File a Cyber Crime Report</a>
+      <a href="helplines.html" class="btn btn-secondary">☎ View All Helpline Numbers</a>
+    </div>
+  </div>
+</section>
+
+<div class="emergency-ticker">
+  <div class="track">
+    <span>NATIONAL CYBER CRIME HELPLINE</span> <b>1930</b>
+    <span class="sep">//</span>
+    <span>POLICE EMERGENCY</span> <b>112 / 100</b>
+    <span class="sep">//</span>
+    <span>WOMEN HELPLINE</span> <b>1091</b>
+    <span class="sep">//</span>
+    <span>CHILD HELPLINE</span> <b>1098</b>
+    <span class="sep">//</span>
+    <span>NEVER SHARE YOUR OTP OR CVV WITH ANYONE</span>
+    <span class="sep">//</span>
+    <span>NATIONAL CYBER CRIME HELPLINE</span> <b>1930</b>
+    <span class="sep">//</span>
+    <span>POLICE EMERGENCY</span> <b>112 / 100</b>
+    <span class="sep">//</span>
+    <span>WOMEN HELPLINE</span> <b>1091</b>
+    <span class="sep">//</span>
+    <span>CHILD HELPLINE</span> <b>1098</b>
+    <span class="sep">//</span>
+    <span>NEVER SHARE YOUR OTP OR CVV WITH ANYONE</span>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <span class="tag">How CyberSure AI Helps</span>
+    <h2>Three steps. One legally aligned report.</h2>
+    <p>Built for the moment right after a cyber crime happens — when evidence is fresh and every minute matters.</p>
+  </div>
+  <div class="grid-3">
+    <div class="panel">
+      <div class="num">01 — DESCRIBE</div>
+      <h3>Tell us what happened</h3>
+      <p>Enter your details and describe the incident in your own words — UPI fraud, OTP scam, social media harassment, hacking, or any other cyber crime.</p>
+    </div>
+    <div class="panel">
+      <div class="num">02 — AI DRAFTING</div>
+      <h3>AI applies the correct law</h3>
+      <p>CyberSure AI identifies the relevant BNS, legacy IPC, and IT Act sections and drafts a formal, police-style incident report — instantly.</p>
+    </div>
+    <div class="panel">
+      <div class="num">03 — ACT FAST</div>
+      <h3>Report, locate, and track</h3>
+      <p>Download your report PDF, get directions to your nearest Cyber Crime Police Station, and track your application status.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg, transparent, rgba(10,23,48,0.4) 15%, rgba(10,23,48,0.4) 85%, transparent)">
+  <div class="section-head">
+    <span class="tag">Emergency Directory</span>
+    <h2>Every helpline that matters, in one place</h2>
+    <p>Verified official toll-free numbers for cyber fraud, women &amp; child safety, and police emergencies — available 24×7.</p>
+  </div>
+
+  <div class="helpline-preview">
+    <div class="hp-grid">
+      <a class="hp-card red" href="tel:1930">
+        <div class="label">Cyber Crime Helpline</div>
+        <div class="num">1930</div>
+      </a>
+      <a class="hp-card" href="tel:112">
+        <div class="label">Police Emergency (ERSS)</div>
+        <div class="num">112</div>
+      </a>
+      <a class="hp-card saffron" href="tel:1091">
+        <div class="label">Women Helpline</div>
+        <div class="num">1091</div>
+      </a>
+      <a class="hp-card green" href="tel:1098">
+        <div class="label">Child Helpline</div>
+        <div class="num">1098</div>
+      </a>
+    </div>
+    <div class="see-all-row">
+      <a href="helplines.html" class="btn btn-secondary">View Complete Helpline Directory →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="report.html">File a Report</a>
+    <a href="helplines.html">Helpline Directory</a>
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+  </div>
+  <div class="legal">
+    © 2026 CyberSure AI — AI-Based Citizen Cyber Crime Assistance System.<br>
+    <b>This is not an official Government FIR registration portal.</b> All FIRs must be verified
+    and registered through your local police station or the official National Cyber Crime Reporting
+    Portal at cybercrime.gov.in.
+  </div>
+</footer>
+
+</body>
+</html>

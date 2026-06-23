@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="220" height="220" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0b1c32"/>
+    </linearGradient>
+
+    <linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M130 18
+           L210 62
+           V150
+           C210 190,165 225,130 242
+           C95 225,50 190,50 150
+           V62 Z"
+        fill="url(#shieldGrad)"
+        stroke="#2563eb"
+        stroke-width="4"/>
+
+  <circle cx="130" cy="95" r="32" fill="#0f172a"/>
+  <circle cx="130" cy="95" r="20" fill="url(#aiGrad)"/>
+
+  <circle cx="110" cy="80" r="3" fill="#e0f2fe"/>
+  <circle cx="150" cy="80" r="3" fill="#e0f2fe"/>
+  <circle cx="130" cy="120" r="3" fill="#e0f2fe"/>
+
+  <line x1="110" y1="80" x2="130" y2="95" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="150" y1="80" x2="130" y2="95" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="130" y1="120" x2="130" y2="95" stroke="#93c5fd" stroke-width="2"/>
+
+  <path d="M95 145 L125 172 L175 120"
+        stroke="#22c55e"
+        stroke-width="9"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
